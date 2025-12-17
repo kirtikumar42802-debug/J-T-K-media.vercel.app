@@ -89,45 +89,4 @@
             text = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
             div.innerHTML = text;
             let box = document.getElementById('messages');
-            box.appendChild(div);
-            box.scrollTop = box.scrollHeight;
-        }
-
-        // --- REAL AI LOGIC ---
-        async function sendMessage() {
-            let input = document.getElementById('user-input');
-            let text = input.value.trim();
-            if (!text) return;
-
-            addMessage(text, 'user-msg');
-            input.value = "";
             
-            // Loading Animation
-            let loadingDiv = document.createElement('div');
-            loadingDiv.className = 'message ai-msg';
-            loadingDiv.id = 'loading';
-            loadingDiv.innerText = "Soch raha hu...";
-            document.getElementById('messages').appendChild(loadingDiv);
-
-            try {
-                // यह मैसेज अब आपके Node.js सर्वर पर जाएगा
-                const response = await fetch('/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text })
-                });
-
-                const data = await response.json();
-                
-                // Loading हटाओ और जवाब दिखाओ
-                document.getElementById('loading').remove();
-                addMessage(data.reply, 'ai-msg');
-
-            } catch (error) {
-                document.getElementById('loading').remove();
-                addMessage("Server Error! Shayad API Key sahi nahi hai ya server band hai.", 'ai-msg');
-            }
-        }
-    </script>
-</body>
-</html>
